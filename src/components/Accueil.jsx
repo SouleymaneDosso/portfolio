@@ -21,6 +21,8 @@ import {
   FaTimes,
   FaMapMarkerAlt,
   FaBriefcase,
+  FaLaptopCode,
+  FaServer,
 } from "react-icons/fa";
 
 /* =========================================================
@@ -32,7 +34,6 @@ const fadeUp = keyframes`
     opacity: 0;
     transform: translateY(25px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -40,35 +41,31 @@ const fadeUp = keyframes`
 `;
 
 const float = keyframes`
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 `;
 
 /* =========================================================
-   GLOBAL CONTAINER
+   GLOBAL
 ========================================================= */
 
 const Page = styled.main`
+  width: 100%;
   min-height: 100vh;
+  overflow: hidden;
 
   background: ${({ $isDark }) =>
     $isDark
-      ? "radial-gradient(circle at 80% 0%, rgba(14,165,233,.12), transparent 30%), #050b14"
+      ? "radial-gradient(circle at 80% 0%, rgba(14,165,233,.13), transparent 30%), #050b14"
       : "radial-gradient(circle at 80% 0%, rgba(14,165,233,.10), transparent 30%), #f8fafc"};
 
-  color: ${({ $isDark }) =>
-    $isDark ? "#f8fafc" : "#0f172a"};
-
-  overflow: hidden;
+  color: ${({ $isDark }) => ($isDark ? "#f8fafc" : "#0f172a")};
 `;
 
 const Container = styled.div`
-  width: min(1150px, calc(100% - 2rem));
+  width: 100%;
+  max-width: 1500px;
+  padding: 0 clamp(1rem, 4vw, 3.5rem);
   margin: 0 auto;
 `;
 
@@ -78,25 +75,19 @@ const Container = styled.div`
 
 const Hero = styled.section`
   min-height: calc(100vh - 80px);
-
   display: flex;
   align-items: center;
-
-  padding: 5rem 0 4rem;
+  padding: clamp(3rem, 7vw, 6rem) 0;
 
   @media (max-width: 850px) {
     min-height: auto;
-    padding: 4rem 0;
   }
 `;
 
 const HeroGrid = styled.div`
   display: grid;
-
   grid-template-columns: 1.1fr 0.9fr;
-
-  gap: 4rem;
-
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
 
   @media (max-width: 850px) {
@@ -114,9 +105,7 @@ const Availability = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-
-  padding: 0.5rem 0.85rem;
-
+  padding: 0.55rem 1rem;
   border-radius: 999px;
 
   background: ${({ $isDark }) =>
@@ -131,28 +120,21 @@ const Availability = styled.div`
 
   font-size: 0.85rem;
   font-weight: 700;
-
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.5rem;
 `;
 
 const Dot = styled.span`
   width: 8px;
   height: 8px;
-
   border-radius: 50%;
-
   background: #22c55e;
-
   box-shadow: 0 0 0 4px rgba(34,197,94,.12);
 `;
 
 const HeroTitle = styled.h1`
   margin: 0;
-
-  font-size: clamp(2.7rem, 6vw, 5rem);
-
-  line-height: 1.02;
-
+  font-size: clamp(2.7rem, 6vw, 5.3rem);
+  line-height: 1.05;
   letter-spacing: -0.055em;
 
   color: ${({ $isDark }) =>
@@ -160,8 +142,7 @@ const HeroTitle = styled.h1`
 
   span {
     display: block;
-
-    margin-top: 0.35rem;
+    margin-top: 0.4rem;
 
     background: linear-gradient(
       90deg,
@@ -176,16 +157,14 @@ const HeroTitle = styled.h1`
 `;
 
 const HeroSubtitle = styled.p`
-  max-width: 680px;
-
+  max-width: 700px;
   margin: 1.5rem 0;
 
   color: ${({ $isDark }) =>
     $isDark ? "#a7b4c5" : "#64748b"};
 
-  font-size: 1.1rem;
-
-  line-height: 1.85;
+  font-size: 1.05rem;
+  line-height: 1.9;
 
   @media (max-width: 850px) {
     margin-left: auto;
@@ -197,7 +176,6 @@ const HeroLocation = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-
   margin-bottom: 1.7rem;
 
   color: ${({ $isDark }) =>
@@ -224,26 +202,17 @@ const PrimaryButton = styled(Link)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
 
   padding: 0.95rem 1.3rem;
-
   border-radius: 12px;
 
-  background: linear-gradient(
-    135deg,
-    #0284c7,
-    #0ea5e9
-  );
-
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
   color: white;
-
   text-decoration: none;
-
   font-weight: 800;
 
   box-shadow: 0 12px 30px rgba(14,165,233,.18);
-
   transition: 0.25s ease;
 
   &:hover {
@@ -259,7 +228,6 @@ const SecondaryButton = styled.a`
   gap: 0.55rem;
 
   padding: 0.95rem 1.3rem;
-
   border-radius: 12px;
 
   background: ${({ $isDark }) =>
@@ -273,9 +241,7 @@ const SecondaryButton = styled.a`
     $isDark ? "#ffffff" : "#0f172a"};
 
   text-decoration: none;
-
   font-weight: 800;
-
   transition: 0.25s ease;
 
   &:hover {
@@ -303,18 +269,12 @@ const AvatarArea = styled.div`
 
 const AvatarWrapper = styled.button`
   position: relative;
-
   width: min(370px, 75vw);
   aspect-ratio: 1;
-
   padding: 0;
-
   border: 0;
-
   border-radius: 50%;
-
   background: transparent;
-
   cursor: pointer;
 
   &:focus-visible {
@@ -324,13 +284,9 @@ const AvatarWrapper = styled.button`
 
   &::before {
     content: "";
-
     position: absolute;
-
     inset: -12px;
-
     border-radius: 50%;
-
     border: 1px solid
       ${({ $isDark }) =>
         $isDark
@@ -340,13 +296,9 @@ const AvatarWrapper = styled.button`
 
   &::after {
     content: "";
-
     position: absolute;
-
     inset: -28px;
-
     border-radius: 50%;
-
     border: 1px dashed
       ${({ $isDark }) =>
         $isDark
@@ -358,25 +310,20 @@ const AvatarWrapper = styled.button`
 const Avatar = styled.img`
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: cover;
-
   object-position: center;
-
   border-radius: 50%;
 
   border: 7px solid
     ${({ $isDark }) =>
       $isDark ? "#0b1625" : "#ffffff"};
 
-  box-shadow:
-    0 25px 70px
-      ${({ $isDark }) =>
-        $isDark
-          ? "rgba(0,0,0,.5)"
-          : "rgba(15,23,42,.15)"};
+  box-shadow: 0 25px 70px
+    ${({ $isDark }) =>
+      $isDark
+        ? "rgba(0,0,0,.5)"
+        : "rgba(15,23,42,.15)"};
 `;
 
 /* =========================================================
@@ -385,11 +332,8 @@ const Avatar = styled.img`
 
 const Stats = styled.div`
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 1rem;
-
   margin-top: 2.5rem;
 
   @media (max-width: 600px) {
@@ -398,8 +342,7 @@ const Stats = styled.div`
 `;
 
 const Stat = styled.div`
-  padding: 1rem;
-
+  padding: 1.2rem 0.8rem;
   border-radius: 14px;
 
   background: ${({ $isDark }) =>
@@ -414,17 +357,14 @@ const Stat = styled.div`
 
 const StatNumber = styled.strong`
   display: block;
-
   color: ${({ $isDark }) =>
     $isDark ? "#38bdf8" : "#0284c7"};
-
   font-size: 1.35rem;
 `;
 
 const StatText = styled.span`
   color: ${({ $isDark }) =>
     $isDark ? "#94a3b8" : "#64748b"};
-
   font-size: 0.8rem;
 `;
 
@@ -433,7 +373,7 @@ const StatText = styled.span`
 ========================================================= */
 
 const Section = styled.section`
-  padding: 5rem 0;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
 
   border-top: 1px solid
     ${({ $isDark }) =>
@@ -443,33 +383,26 @@ const Section = styled.section`
 `;
 
 const SectionHeader = styled.div`
-  max-width: 720px;
-
-  margin: 0 auto 2.8rem;
-
+  max-width: 760px;
+  margin: 0 auto 3rem;
   text-align: center;
 `;
 
 const SectionLabel = styled.div`
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.7rem;
 
   color: ${({ $isDark }) =>
     $isDark ? "#38bdf8" : "#0284c7"};
 
   font-size: 0.8rem;
-
   font-weight: 800;
-
   text-transform: uppercase;
-
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
 `;
 
 const SectionTitle = styled.h2`
   margin: 0 0 0.8rem;
-
   font-size: clamp(2rem, 4vw, 3rem);
-
   letter-spacing: -0.04em;
 
   color: ${({ $isDark }) =>
@@ -490,12 +423,9 @@ const SectionText = styled.p`
 ========================================================= */
 
 const AboutCard = styled.div`
-  max-width: 850px;
-
+  max-width: 1050px;
   margin: 0 auto;
-
-  padding: 2rem;
-
+  padding: clamp(1.5rem, 4vw, 3rem);
   border-radius: 22px;
 
   background: ${({ $isDark }) =>
@@ -518,8 +448,7 @@ const AboutText = styled.p`
     $isDark ? "#cbd5e1" : "#475569"};
 
   font-size: 1.02rem;
-
-  line-height: 1.9;
+  line-height: 1.95;
 `;
 
 /* =========================================================
@@ -528,26 +457,21 @@ const AboutText = styled.p`
 
 const ProjectsGrid = styled.div`
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 
-  grid-template-columns: repeat(3, 1fr);
-
-  gap: 1.2rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  @media (max-width: 600px) {
+  @media (max-width: 750px) {
     grid-template-columns: 1fr;
   }
 `;
 
 const ProjectCard = styled.article`
   position: relative;
-
-  padding: 1.5rem;
-
-  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border-radius: 22px;
 
   background: ${({ $isDark }) =>
     $isDark ? "#0c1929" : "#ffffff"};
@@ -559,63 +483,106 @@ const ProjectCard = styled.article`
   box-shadow: ${({ $isDark }) =>
     $isDark
       ? "0 15px 40px rgba(0,0,0,.2)"
-      : "0 15px 40px rgba(15,23,42,.06)"};
+      : "0 15px 40px rgba(15,23,42,.05)"};
 
   transition: 0.3s ease;
 
   &:hover {
     transform: translateY(-6px);
-
-    border-color: rgba(14,165,233,.4);
+    border-color: rgba(14,165,233,.45);
+    box-shadow: 0 20px 45px rgba(14,165,233,.09);
   }
+`;
+
+const ProjectTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 `;
 
 const ProjectNumber = styled.span`
   color: ${({ $isDark }) =>
     $isDark ? "#38bdf8" : "#0284c7"};
-
-  font-size: 0.78rem;
-
+  font-size: 0.8rem;
   font-weight: 900;
+  letter-spacing: 0.1em;
+`;
+
+const ProjectStatus = styled.span`
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: ${({ $isDark }) =>
+    $isDark ? "rgba(34,197,94,.1)" : "#ecfdf5"};
+  color: ${({ $isDark }) =>
+    $isDark ? "#86efac" : "#15803d"};
+  font-size: 0.7rem;
+  font-weight: 800;
 `;
 
 const ProjectTitle = styled.h3`
-  margin: 0.5rem 0;
-
+  margin: 0 0 0.8rem;
   color: ${({ $isDark }) =>
     $isDark ? "#ffffff" : "#0f172a"};
-
-  font-size: 1.2rem;
+  font-size: 1.35rem;
 `;
 
 const ProjectDescription = styled.p`
-  min-height: 85px;
-
-  margin: 0 0 1.2rem;
-
+  margin: 0 0 1.4rem;
   color: ${({ $isDark }) =>
     $isDark ? "#94a3b8" : "#64748b"};
+  line-height: 1.8;
+  font-size: 0.93rem;
+`;
 
-  line-height: 1.7;
+const TechTitle = styled.div`
+  margin-bottom: 0.75rem;
+  color: ${({ $isDark }) =>
+    $isDark ? "#cbd5e1" : "#334155"};
+  font-size: 0.8rem;
+  font-weight: 800;
+`;
 
-  font-size: 0.92rem;
+const TechList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+`;
+
+const TechBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+
+  background: ${({ $isDark }) =>
+    $isDark ? "rgba(14,165,233,.11)" : "#e0f2fe"};
+
+  border: 1px solid
+    ${({ $isDark }) =>
+      $isDark ? "rgba(56,189,248,.13)" : "#bae6fd"};
+
+  color: ${({ $isDark }) =>
+    $isDark ? "#7dd3fc" : "#0369a1"};
+
+  font-size: 0.76rem;
+  font-weight: 700;
 `;
 
 const ProjectLinks = styled.div`
   display: flex;
-
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: auto;
 `;
 
 const ProjectLink = styled.a`
   display: inline-flex;
-
   align-items: center;
-
-  gap: 0.4rem;
-
-  padding: 0.65rem 0.8rem;
-
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 9px;
 
   text-decoration: none;
@@ -626,14 +593,13 @@ const ProjectLink = styled.a`
   color: ${({ $isDark }) =>
     $isDark ? "#e2e8f0" : "#334155"};
 
-  font-size: 0.8rem;
-
+  font-size: 0.82rem;
   font-weight: 700;
-
   transition: 0.2s ease;
 
   &:hover {
     color: #0284c7;
+    transform: translateY(-2px);
   }
 `;
 
@@ -643,19 +609,16 @@ const ProjectLink = styled.a`
 
 const SkillsGrid = styled.div`
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem;
 
-  grid-template-columns: repeat(3, 1fr);
-
-  gap: 1.2rem;
-
-  @media (max-width: 850px) {
+  @media (max-width: 750px) {
     grid-template-columns: 1fr;
   }
 `;
 
 const SkillCard = styled.div`
-  padding: 1.5rem;
-
+  padding: clamp(1.3rem, 3vw, 2rem);
   border-radius: 20px;
 
   background: ${({ $isDark }) =>
@@ -664,89 +627,86 @@ const SkillCard = styled.div`
   border: 1px solid
     ${({ $isDark }) =>
       $isDark ? "rgba(255,255,255,.07)" : "#e2e8f0"};
+
+  transition: 0.3s ease;
+
+  &:hover {
+    border-color: rgba(14,165,233,.35);
+    transform: translateY(-3px);
+  }
 `;
 
 const SkillHeader = styled.div`
   display: flex;
-
   align-items: center;
-
-  gap: 0.7rem;
-
-  margin-bottom: 1.4rem;
+  gap: 0.8rem;
+  margin-bottom: 1.3rem;
 
   color: ${({ $isDark }) =>
     $isDark ? "#38bdf8" : "#0284c7"};
 
-  font-weight: 800;
+  font-size: 1.05rem;
+  font-weight: 900;
+
+  svg {
+    font-size: 1.25rem;
+  }
 `;
 
-const Skill = styled.div`
-  margin-top: 1rem;
+const SkillDescription = styled.p`
+  margin: -0.6rem 0 1.2rem;
+  color: ${({ $isDark }) =>
+    $isDark ? "#64748b" : "#94a3b8"};
+  font-size: 0.85rem;
 `;
 
-const SkillTop = styled.div`
+const SkillList = styled.div`
   display: flex;
-
-  justify-content: space-between;
-
-  margin-bottom: 0.4rem;
-
-  span {
-    color: ${({ $isDark }) =>
-      $isDark ? "#cbd5e1" : "#334155"};
-
-    font-size: 0.85rem;
-  }
-
-  small {
-    color: ${({ $isDark }) =>
-      $isDark ? "#64748b" : "#94a3b8"};
-
-    font-size: 0.75rem;
-  }
+  flex-wrap: wrap;
+  gap: 0.65rem;
 `;
 
-const SkillBar = styled.div`
-  height: 7px;
+const SkillBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 
-  border-radius: 999px;
-
-  overflow: hidden;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
 
   background: ${({ $isDark }) =>
-    $isDark ? "#172a40" : "#e2e8f0"};
-`;
+    $isDark ? "rgba(255,255,255,.045)" : "#f1f5f9"};
 
-const SkillProgress = styled.div`
-  width: ${({ $level }) => $level}%;
+  border: 1px solid
+    ${({ $isDark }) =>
+      $isDark ? "rgba(255,255,255,.08)" : "#e2e8f0"};
 
-  height: 100%;
+  color: ${({ $isDark }) =>
+    $isDark ? "#cbd5e1" : "#334155"};
 
-  border-radius: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
 
-  background: linear-gradient(
-    90deg,
-    #0284c7,
-    #38bdf8
-  );
+  transition: 0.2s ease;
+
+  &:hover {
+    border-color: #38bdf8;
+    color: ${({ $isDark }) =>
+      $isDark ? "#7dd3fc" : "#0284c7"};
+  }
 `;
 
 /* =========================================================
-   CONTACT CTA
+   CONTACT
 ========================================================= */
 
 const ContactCTA = styled.div`
   display: grid;
-
   grid-template-columns: 1fr auto;
-
   gap: 2rem;
-
   align-items: center;
 
-  padding: 2.2rem;
-
+  padding: clamp(1.5rem, 4vw, 3rem);
   border-radius: 24px;
 
   background: linear-gradient(
@@ -761,48 +721,40 @@ const ContactCTA = styled.div`
     ${({ $isDark }) =>
       $isDark ? "rgba(56,189,248,.15)" : "#bae6fd"};
 
-  @media (max-width: 700px) {
+  @media (max-width: 750px) {
     grid-template-columns: 1fr;
-
     text-align: center;
   }
 `;
 
 const CTAButtons = styled.div`
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 0.7rem;
 
-  @media (max-width: 700px) {
+  @media (max-width: 750px) {
     justify-content: center;
   }
 `;
 
 /* =========================================================
-   SOCIAL BAR
+   SOCIAL
 ========================================================= */
 
 const SocialBar = styled.div`
   display: flex;
-
   justify-content: center;
-
+  flex-wrap: wrap;
   gap: 0.8rem;
-
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 `;
 
 const SocialButton = styled.a`
-  width: 44px;
-  height: 44px;
-
+  width: 46px;
+  height: 46px;
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   border-radius: 12px;
 
   background: ${({ $isDark }) =>
@@ -815,88 +767,62 @@ const SocialButton = styled.a`
   color: ${({ $isDark }) =>
     $isDark ? "#cbd5e1" : "#334155"};
 
+  font-size: 1.1rem;
   text-decoration: none;
-
   transition: 0.25s ease;
 
   &:hover {
-    transform: translateY(-3px);
-
+    transform: translateY(-4px);
     color: #0284c7;
-
     border-color: #38bdf8;
   }
 `;
 
 /* =========================================================
-   MODAL
+   MODAL PHOTO
 ========================================================= */
 
 const Modal = styled.div`
   position: fixed;
-
   inset: 0;
-
   z-index: 5000;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   padding: 1rem;
-
-  background: rgba(0, 0, 0, 0.88);
-
+  background: rgba(0,0,0,.88);
   backdrop-filter: blur(8px);
 `;
 
 const ModalImage = styled.img`
   max-width: min(850px, 94vw);
-
   max-height: 85vh;
-
   width: auto;
   height: auto;
-
   object-fit: contain;
-
   border-radius: 18px;
-
   box-shadow: 0 30px 100px rgba(0,0,0,.6);
 `;
 
 const CloseButton = styled.button`
   position: fixed;
-
   top: 20px;
   right: 20px;
-
   width: 46px;
   height: 46px;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   border: none;
-
   border-radius: 50%;
-
   background: rgba(255,255,255,.12);
-
   color: white;
-
   font-size: 1.2rem;
-
   cursor: pointer;
-
   transition: 0.2s ease;
 
   &:hover {
     background: rgba(255,255,255,.22);
-
     transform: rotate(90deg);
   }
 `;
@@ -907,33 +833,20 @@ const CloseButton = styled.button`
 
 const ScrollTop = styled.button`
   position: fixed;
-
   right: 25px;
   bottom: 25px;
-
-  width: 45px;
-  height: 45px;
-
-  display: ${({ $visible }) =>
-    $visible ? "flex" : "none"};
-
+  width: 46px;
+  height: 46px;
+  display: ${({ $visible }) => ($visible ? "flex" : "none")};
   align-items: center;
   justify-content: center;
-
   z-index: 1000;
-
   border: none;
-
   border-radius: 50%;
-
   background: #0284c7;
-
   color: white;
-
   cursor: pointer;
-
   box-shadow: 0 10px 30px rgba(2,132,199,.3);
-
   transition: 0.2s ease;
 
   &:hover {
@@ -947,11 +860,9 @@ const ScrollTop = styled.button`
 
 function Accueil() {
   const { theme } = useContext(ThemeContext);
-
   const isDark = theme === "dark";
 
   const [showScrollTop, setShowScrollTop] = useState(false);
-
   const [modalOpen, setModalOpen] = useState(false);
 
   const avatarPath = "/dosso.jpeg";
@@ -968,6 +879,20 @@ function Accueil() {
     };
   }, []);
 
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setModalOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -975,12 +900,24 @@ function Accueil() {
     });
   };
 
+  /* =========================================================
+     PROJECT DATA
+  ========================================================= */
+
   const projets = [
     {
       number: "01",
       title: "Application météo",
       description:
-        "Application web permettant de consulter les conditions météorologiques d'une ville grâce à une API.",
+        "Application web permettant de consulter les conditions météorologiques d'une ville grâce à une API. L'interface permet d'accéder rapidement aux informations météo.",
+      technologies: [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "Styled-components",
+      ],
       github:
         "https://github.com/SouleymaneDosso/mon-projet-m-t-o-",
       demo:
@@ -991,7 +928,15 @@ function Accueil() {
       number: "02",
       title: "Application de rencontre",
       description:
-        "Application web de rencontre développée avec React et une architecture backend moderne.",
+        "Application web de rencontre avec une interface utilisateur interactive et une architecture fullstack permettant de gérer les fonctionnalités de la plateforme.",
+      technologies: [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "Styled-components",
+      ],
       github:
         "https://github.com/SouleymaneDosso/projet-openclassrooms-agence",
       demo:
@@ -1002,53 +947,121 @@ function Accueil() {
       number: "03",
       title: "NUMA — E-commerce",
       description:
-        "Projet e-commerce complet avec catalogue, interface utilisateur et technologies fullstack.",
+        "Plateforme e-commerce avec catalogue de produits, interface utilisateur moderne et architecture fullstack pour proposer une expérience d'achat en ligne.",
+      technologies: [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "Styled-components",
+      ],
       github:
         "https://github.com/SouleymaneDosso/Ecommer-NUMA",
       demo:
         "https://www.numa.luxe/",
     },
+
+    {
+      number: "04",
+      title: "Gestion d'entreprise",
+      description:
+        "Application de gestion d'entreprise conçue pour centraliser et organiser les informations et les opérations de gestion. Projet développé avec une interface React et une base de données relationnelle PostgreSQL.",
+      technologies: [
+        "React",
+        "PostgreSQL",
+        "SQL",
+        "Prisma",
+        "Tailwind CSS",
+      ],
+      github: null,
+      demo: null,
+      status: "Nouveau projet",
+    },
   ];
+
+  /* =========================================================
+     SKILLS DATA
+  ========================================================= */
 
   const skills = [
     {
-      icon: <FaCode />,
+      icon: <FaLaptopCode />,
       title: "Frontend",
+      description: "Création d'interfaces web modernes et responsives.",
       items: [
-        ["HTML / CSS", 90],
-        ["JavaScript", 85],
-        ["React", 85],
-        ["React Native", 70],
-        ["typescript", 70],
-        ["mongodb", 85],
-        ["express", 85],
-        
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "Styled-components",
+      ],
+    },
+
+    {
+      icon: <FaMobileAlt />,
+      title: "Développement mobile",
+      description: "Développement d'applications mobiles.",
+      items: [
+        "React Native",
+      ],
+    },
+
+    {
+      icon: <FaServer />,
+      title: "Backend & API",
+      description: "Développement de serveurs et d'API.",
+      items: [
+        "Node.js",
+        "Express.js",
+        "Laravel",
+        "API REST",
       ],
     },
 
     {
       icon: <FaDatabase />,
-      title: "Backend & API",
+      title: "Bases de données & ORM",
+      description: "Gestion, structuration et manipulation des données.",
       items: [
-        ["API REST", 85],
-        ["Node.js", 85],
-        ["Express", 85],
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Mongoose",
+        "Prisma",
       ],
     },
 
     {
       icon: <FaTools />,
-      title: "Outils",
+      title: "Outils & environnement",
+      description: "Outils utilisés dans mon processus de développement.",
       items: [
-        ["Git / GitHub", 90],
-        ["Postman", 85],
-        ["Développement responsive", 85],
+        "Git",
+        "GitHub",
+        "Postman",
+        "VS Code",
+        "Développement responsive",
+      ],
+    },
+
+    {
+      icon: <FaBriefcase />,
+      title: "Compétences complémentaires",
+      description: "Pratique du développement et réalisation de projets.",
+      items: [
+        "Architecture fullstack",
+        "Intégration d'API",
+        "Gestion de données",
+        "Interfaces utilisateur",
       ],
     },
   ];
 
   return (
-    <Page>
+    <Page $isDark={isDark}>
 
       {/* =====================================================
           HERO
@@ -1071,10 +1084,11 @@ function Accueil() {
               </HeroTitle>
 
               <HeroSubtitle $isDark={isDark}>
-                Développeur web passionné, actuellement en formation
-                continue. Je conçois des applications modernes,
-                responsives et orientées utilisateur avec React,
-                JavaScript react native et les technologies du web (mongodb, express, node.js).
+                Développeur web et mobile passionné, je conçois
+                des applications modernes, responsives et orientées
+                utilisateur. Je travaille avec React, React Native,
+                TypeScript, Node.js, Express, Laravel et les bases
+                de données PostgreSQL et MongoDB.
               </HeroSubtitle>
 
               <HeroLocation $isDark={isDark}>
@@ -1084,13 +1098,13 @@ function Accueil() {
 
               <HeroActions>
 
-                <PrimaryButton to="https://github.com/SouleymaneDosso?tab=repositories">
+                <PrimaryButton to="/#projets">
                   Découvrir mes projets
                   <FaArrowRight />
                 </PrimaryButton>
 
                 <SecondaryButton
-                  href="/CV_Dosso_Souleymane_Pro.pdf"
+                  href="/CV_Dosso_Souleymane_MAJ_2026.pdf"
                   target="_blank"
                   rel="noreferrer"
                   $isDark={isDark}
@@ -1117,7 +1131,6 @@ function Accueil() {
                   <StatNumber $isDark={isDark}>
                     Web
                   </StatNumber>
-
                   <StatText $isDark={isDark}>
                     Développement
                   </StatText>
@@ -1125,11 +1138,10 @@ function Accueil() {
 
                 <Stat $isDark={isDark}>
                   <StatNumber $isDark={isDark}>
-                    React
+                    Fullstack
                   </StatNumber>
-
                   <StatText $isDark={isDark}>
-                    Frontend
+                    Développement
                   </StatText>
                 </Stat>
 
@@ -1137,9 +1149,8 @@ function Accueil() {
                   <StatNumber $isDark={isDark}>
                     Mobile
                   </StatNumber>
-
                   <StatText $isDark={isDark}>
-                    En formation
+                    React Native
                   </StatText>
                 </Stat>
 
@@ -1147,10 +1158,7 @@ function Accueil() {
 
             </HeroContent>
 
-            {/* AVATAR */}
-
             <AvatarArea>
-
               <AvatarWrapper
                 type="button"
                 $isDark={isDark}
@@ -1161,12 +1169,12 @@ function Accueil() {
                   src={avatarPath}
                   alt="Dosso Souleymane"
                   loading="eager"
+                  $isDark={isDark}
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
                 />
               </AvatarWrapper>
-
             </AvatarArea>
 
           </HeroGrid>
@@ -1177,11 +1185,10 @@ function Accueil() {
           ABOUT
       ===================================================== */}
 
-      <Section id="apropos">
+      <Section id="apropos" $isDark={isDark}>
         <Container>
 
           <SectionHeader>
-
             <SectionLabel $isDark={isDark}>
               À propos
             </SectionLabel>
@@ -1191,32 +1198,37 @@ function Accueil() {
             </SectionTitle>
 
             <SectionText $isDark={isDark}>
-              Je cherche constamment à améliorer mes compétences
-              et à transformer mes connaissances en projets concrets.
+              De l'apprentissage à la réalisation de projets concrets,
+              je développe continuellement mes compétences techniques.
             </SectionText>
-
           </SectionHeader>
 
           <AboutCard $isDark={isDark}>
-
             <AboutText $isDark={isDark}>
               Je suis <strong>Dosso Souleymane</strong>, développeur
-              web et mobile passionné par la création d'interfaces modernes
-              et d'applications utiles. Mon parcours est basé sur
-              l'apprentissage continu, la pratique et la réalisation
+              web et mobile passionné par la création d'interfaces
+              modernes et d'applications utiles. Mon parcours repose
+              sur l'apprentissage continu, la pratique et la réalisation
               de projets concrets.
 
               <br />
               <br />
 
-              Je travaille principalement avec les technologies
-              JavaScript, React et React Native et je développe progressivement
-              mes compétences dans l'écosystème mobile. Mon objectif
-              est de rejoindre une équipe dans laquelle je pourrai
-              continuer à apprendre, contribuer aux projets et
-              évoluer professionnellement.
-            </AboutText>
+              Je développe des applications avec React et React Native,
+              et je travaille également sur la partie backend avec
+              Node.js, Express et Laravel. J'utilise des technologies
+              de gestion de données telles que MongoDB, PostgreSQL,
+              SQL, Mongoose et Prisma.
 
+              <br />
+              <br />
+
+              J'ai également renforcé mes compétences en TypeScript
+              et Tailwind CSS. Mon objectif est de rejoindre une équipe
+              dans laquelle je pourrai mettre mes compétences en
+              pratique, contribuer à des projets ambitieux et continuer
+              à évoluer professionnellement.
+            </AboutText>
           </AboutCard>
 
         </Container>
@@ -1226,24 +1238,23 @@ function Accueil() {
           PROJECTS
       ===================================================== */}
 
-      <Section id="projets">
+      <Section id="projets" $isDark={isDark}>
         <Container>
 
           <SectionHeader>
-
             <SectionLabel $isDark={isDark}>
               Portfolio
             </SectionLabel>
 
             <SectionTitle $isDark={isDark}>
-              Quelques projets
+              Mes réalisations
             </SectionTitle>
 
             <SectionText $isDark={isDark}>
-              Une sélection de projets réalisés pendant mon parcours
-              d'apprentissage et de développement.
+              Découvrez quelques applications réalisées pendant
+              mon parcours, avec les technologies utilisées pour
+              chaque projet.
             </SectionText>
-
           </SectionHeader>
 
           <ProjectsGrid>
@@ -1254,9 +1265,17 @@ function Accueil() {
                 $isDark={isDark}
               >
 
-                <ProjectNumber $isDark={isDark}>
-                  {project.number}
-                </ProjectNumber>
+                <ProjectTop>
+                  <ProjectNumber $isDark={isDark}>
+                    PROJET {project.number}
+                  </ProjectNumber>
+
+                  {project.status && (
+                    <ProjectStatus $isDark={isDark}>
+                      {project.status}
+                    </ProjectStatus>
+                  )}
+                </ProjectTop>
 
                 <ProjectTitle $isDark={isDark}>
                   {project.title}
@@ -1266,29 +1285,50 @@ function Accueil() {
                   {project.description}
                 </ProjectDescription>
 
-                <ProjectLinks>
+                <TechTitle $isDark={isDark}>
+                  <FaCode /> Technologies utilisées
+                </TechTitle>
 
-                  <ProjectLink
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $isDark={isDark}
-                  >
-                    <FaGithub />
-                    Code
-                  </ProjectLink>
+                <TechList>
+                  {project.technologies.map((tech) => (
+                    <TechBadge
+                      key={tech}
+                      $isDark={isDark}
+                    >
+                      {tech}
+                    </TechBadge>
+                  ))}
+                </TechList>
 
-                  <ProjectLink
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $isDark={isDark}
-                  >
-                    <FaExternalLinkAlt />
-                    Démo
-                  </ProjectLink>
+                {(project.github || project.demo) && (
+                  <ProjectLinks>
 
-                </ProjectLinks>
+                    {project.github && (
+                      <ProjectLink
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        $isDark={isDark}
+                      >
+                        <FaGithub />
+                        Code source
+                      </ProjectLink>
+                    )}
+
+                    {project.demo && (
+                      <ProjectLink
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        $isDark={isDark}
+                      >
+                        <FaExternalLinkAlt />
+                        Démo
+                      </ProjectLink>
+                    )}
+
+                  </ProjectLinks>
+                )}
 
               </ProjectCard>
             ))}
@@ -1302,23 +1342,22 @@ function Accueil() {
           SKILLS
       ===================================================== */}
 
-      <Section id="competences">
+      <Section id="competences" $isDark={isDark}>
         <Container>
 
           <SectionHeader>
-
             <SectionLabel $isDark={isDark}>
               Compétences
             </SectionLabel>
 
             <SectionTitle $isDark={isDark}>
-              Mes technologies
+              Mon expertise technique
             </SectionTitle>
 
             <SectionText $isDark={isDark}>
-              Les technologies et outils que j'utilise dans mes projets.
+              Les technologies, frameworks et outils que j'utilise
+              dans mes projets de développement web et mobile.
             </SectionText>
-
           </SectionHeader>
 
           <SkillsGrid>
@@ -1334,28 +1373,21 @@ function Accueil() {
                   {category.title}
                 </SkillHeader>
 
-                {category.items.map(([name, level]) => (
-                  <Skill key={name}>
+                <SkillDescription $isDark={isDark}>
+                  {category.description}
+                </SkillDescription>
 
-                    <SkillTop $isDark={isDark}>
-                      <span>{name}</span>
-                      <small>
-                        {level >= 90
-                          ? "Très à l'aise"
-                          : level >= 85
-                          ? "Bonne maîtrise"
-                          : "En progression"}
-                      </small>
-                    </SkillTop>
-
-                    <SkillBar $isDark={isDark}>
-                      <SkillProgress
-                        $level={level}
-                      />
-                    </SkillBar>
-
-                  </Skill>
-                ))}
+                <SkillList>
+                  {category.items.map((name) => (
+                    <SkillBadge
+                      key={name}
+                      $isDark={isDark}
+                    >
+                      <FaCode />
+                      {name}
+                    </SkillBadge>
+                  ))}
+                </SkillList>
 
               </SkillCard>
             ))}
@@ -1369,13 +1401,12 @@ function Accueil() {
           CONTACT CTA
       ===================================================== */}
 
-      <Section id="contact">
+      <Section id="contact" $isDark={isDark}>
         <Container>
 
           <ContactCTA $isDark={isDark}>
 
             <div>
-
               <SectionLabel $isDark={isDark}>
                 Une opportunité ?
               </SectionLabel>
@@ -1386,9 +1417,9 @@ function Accueil() {
 
               <SectionText $isDark={isDark}>
                 Vous êtes recruteur, entreprise ou porteur de projet ?
-                Je serais heureux d'échanger avec vous.
+                Je serais heureux d'échanger avec vous et de mettre
+                mes compétences au service de vos projets.
               </SectionText>
-
             </div>
 
             <CTAButtons>
@@ -1462,6 +1493,7 @@ function Accueil() {
       {modalOpen && (
         <Modal
           onClick={() => setModalOpen(false)}
+          role="presentation"
         >
 
           <CloseButton
@@ -1499,4 +1531,3 @@ function Accueil() {
 }
 
 export default Accueil;
-
