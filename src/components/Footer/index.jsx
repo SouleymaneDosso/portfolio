@@ -21,8 +21,7 @@ const FooterWrapper = styled.footer`
       ? "linear-gradient(180deg, #0b1627 0%, #08111f 100%)"
       : "linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%)"};
 
-  border-top: 1px solid
-    ${({ $isDark }) => ($isDark ? "#1d3048" : "#dce3eb")};
+  border-top: 1px solid ${({ $isDark }) => ($isDark ? "#1d3048" : "#dce3eb")};
 
   color: ${({ $isDark }) => ($isDark ? "#e8eef6" : "#172033")};
 `;
@@ -116,11 +115,9 @@ const Socials = styled.div`
     align-items: center;
     justify-content: center;
 
-    background: ${({ $isDark }) =>
-      $isDark ? "#122238" : "#ffffff"};
+    background: ${({ $isDark }) => ($isDark ? "#122238" : "#ffffff")};
 
-    border: 1px solid
-      ${({ $isDark }) => ($isDark ? "#203852" : "#e2e8f0")};
+    border: 1px solid ${({ $isDark }) => ($isDark ? "#203852" : "#e2e8f0")};
 
     color: ${({ $isDark }) => ($isDark ? "#dbeafe" : "#334155")};
 
@@ -147,8 +144,7 @@ const Bottom = styled.div`
   margin: 3rem auto 0;
   padding-top: 1.5rem;
 
-  border-top: 1px solid
-    ${({ $isDark }) => ($isDark ? "#1d3048" : "#dce3eb")};
+  border-top: 1px solid ${({ $isDark }) => ($isDark ? "#1d3048" : "#dce3eb")};
 
   display: flex;
   align-items: center;
@@ -204,8 +200,7 @@ const MobileBar = styled.nav`
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  border-top: 1px solid
-    ${({ $isDark }) => ($isDark ? "#1d3048" : "#e2e8f0")};
+  border-top: 1px solid ${({ $isDark }) => ($isDark ? "#1d3048" : "#e2e8f0")};
 
   z-index: 3000;
 
@@ -265,9 +260,9 @@ function Footer() {
             </h2>
 
             <p>
-              Développeur web & mobile. Passionné par la création d'interfaces modernes,
-              performantes et pensées pour offrir une excellente expérience
-              utilisateur.
+              Développeur web & mobile. Passionné par la création d'interfaces
+              modernes, performantes et pensées pour offrir une excellente
+              expérience utilisateur.
             </p>
           </Brand>
 
@@ -281,8 +276,7 @@ function Footer() {
               </Link>
 
               <Link to="/#apropos">
-                <FaUserAlt />
-                À propos
+                <FaUserAlt />À propos
               </Link>
 
               <Link to="/#projets">
@@ -328,10 +322,7 @@ function Footer() {
                 <FaWhatsapp />
               </a>
 
-              <a
-                href="mailto:dosso070000@gmail.com"
-                aria-label="Gmail"
-              >
+              <a href="mailto:dosso070000@gmail.com" aria-label="Gmail">
                 <FaEnvelope />
               </a>
             </Socials>
@@ -340,7 +331,8 @@ function Footer() {
 
         <Bottom $isDark={isDark}>
           <p>
-            © {new Date().getFullYear()} Dosso Souleymane — developpé un artisan du web & mobile. Tous droits réservés.
+            © {new Date().getFullYear()} Dosso Souleymane — developpé un
+            artisan du web & mobile. Tous droits réservés.
           </p>
 
           <BackToTop
@@ -354,31 +346,9 @@ function Footer() {
       </FooterWrapper>
 
       <MobileBar $isDark={isDark}>
-        <MobileLink
-          to="/"
-          $active={location.pathname === "/"}
-          $isDark={isDark}
-        >
+        <MobileLink to="/" $active={location.pathname === "/"} $isDark={isDark}>
           <FaHome />
           <span>Accueil</span>
-        </MobileLink>
-
-        <MobileLink
-          to="/#apropos"
-          $active={location.hash === "#apropos"}
-          $isDark={isDark}
-        >
-          <FaUserAlt />
-          <span>À propos</span>
-        </MobileLink>
-
-        <MobileLink
-          to="/#projets"
-          $active={location.hash === "#projets"}
-          $isDark={isDark}
-        >
-          <FaProjectDiagram />
-          <span>Projets</span>
         </MobileLink>
 
         <MobileLink

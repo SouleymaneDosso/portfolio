@@ -974,7 +974,7 @@ function Accueil() {
         "Prisma",
         "Tailwind CSS",
       ],
-      github: null,
+      github: "https://github.com/SouleymaneDosso/Gestion-d-entreprise",
       demo: null,
       status: "Nouveau projet",
     },
